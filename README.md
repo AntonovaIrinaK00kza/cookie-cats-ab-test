@@ -29,18 +29,25 @@
 
 **Оговорка:** проверка баланса групп выявила Sample Ratio Mismatch (44 700 против 45 489 игроков, p = 0.0086). Отклонение небольшое, но значимое, поэтому результат следует считать предварительным до выяснения причины перекоса. Подробности и ограничения анализа в ноутбуке.
 
+## Дашборд Power BI
+Данные загружены в PostgreSQL и подключены к Power BI. Дашборд показывает удержание на 1-й и 7-й день по группам, ключевые показатели и рекомендацию.
+
+![Дашборд](dashboard/screenshot.png)
+
+Файл отчёта: [cookie_cats_dashboard.pbix](dashboard/cookie_cats_dashboard.pbix)
+
 ## Стек
-Python, Pandas, NumPy, SciPy, Matplotlib, SQL (SQLite), Jupyter.
+Python, Pandas, NumPy, SciPy, Matplotlib, SQL (SQLite, PostgreSQL), Power BI (DAX), Jupyter.
 
 ## Как запустить
 1. Установите зависимости: `pip install -r requirements.txt`
-2. Скачайте датасет: `python download_data.py` (файл появится в `data/cookie_cats.csv`). Если скрипт не сработал, скачайте **Cookie Cats A/B Testing** вручную с [Kaggle](https://www.kaggle.com/) и положите файл в `data/`.
+2. Скачайте датасет **Cookie Cats A/B Testing** с [Kaggle](https://www.kaggle.com/) и положите `cookie_cats.csv` в папку `data/`.
 3. Запустите: `jupyter notebook notebooks/cookie_cats_ab_test.ipynb`
 
 ## Структура репозитория
 ```
+├── dashboard/       # отчёт Power BI и скриншот
 ├── data/            # сюда кладётся cookie_cats.csv (в git не попадает)
-├── download_data.py # скачивание датасета с Kaggle
 ├── notebooks/
 │   └── cookie_cats_ab_test.ipynb
 ├── requirements.txt
